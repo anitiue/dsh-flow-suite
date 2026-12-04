@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>流程看板</title>
+<!--FLOW_BOARD_STYLES-->
+<link rel="stylesheet" href="/api/flow-board/assets/board.css">
+
+</head>
+<body>
+<div class="flow-board" id="flow-board">
+  <header class="flow-board__chrome">
+    <h1 class="flow-board__title">流程看板</h1>
+    <div class="view-switch" role="tablist" aria-label="视图切换">
+      <button role="tab" data-view="overview" aria-selected="true">项目总览</button>
+      <button role="tab" data-view="flow" aria-selected="false">流程全景</button>
+      <button role="tab" data-view="projects" aria-selected="false">项目</button>
+    </div>
+    <div class="chrome-actions">
+      <button class="refresh-button" type="button" data-refresh title="刷新数据" aria-label="刷新数据">↻ 刷新</button>
+      <label class="theme-control">主题
+        <select id="theme-preference" aria-label="主题偏好">
+          <option value="follow">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">深色</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main class="flow-board__main">
+    <div id="data-status" class="muted" role="status" style="padding:0 0 10px">正在读取数据</div>
+    <div class="registry-notice" id="overview-notice" role="status" hidden></div>
+    <section class="view stack" id="view-overview" role="tabpanel">
+      <div class="overview-summary" id="overview-summary"></div>
+      <div class="panel">
+        <div class="project-list__hd"><span></span><span>订单</span><span>流程</span><span>当前环节</span><span>卡在谁</span><button class="project-list__sort" data-sort="status" aria-pressed="true" title="切换按状态/按时间排序">状态 <span class="project-list__sort-mark" aria-hidden="true">↕</span></button><span style="text-align:right">最后动作</span></div>
+        <div id="project-list"></div>
+      </div>
+    </section>
+    <section class="view stack" id="view-flow" role="tabpanel" hidden><div class="flow-picker" id="flow-picker"></div><div class="panel" id="flow-panel"></div></section>
+    <section class="view stack" id="view-projects" role="tabpanel" hidden>
+      <div class="registry-toolbar"><strong id="registered-count">登记项目总数：0</strong><label>分区 <select id="registered-section" aria-label="按分区筛选"><option value="">全部分区</option></select></label><label>项目名 <input id="registered-search" type="search" placeholder="搜索项目名" aria-label="搜索项目名"></label></div>
+      <div class="registry-notice" id="projects-error" role="alert" hidden></div>
+      <div class="registry-notice" id="summaries-notice" role="status" hidden></div>
+      <div class="registry-list" id="registered-list"></div>
+    </section>
+  </main>
+</div>
+<!--FLOW_BOARD_SCRIPTS-->
+<script type="module" src="/api/flow-board/assets/board.mjs"></script>
+</body>
+</html>

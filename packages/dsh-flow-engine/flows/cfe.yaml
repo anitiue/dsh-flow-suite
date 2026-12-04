@@ -1,0 +1,11 @@
+{
+  "flow_id":"cfe", "version":"1.0.0", "name":"代码交付 / Code delivery", "purpose":"以需求确认、实现、试用、独立审查及登记构成交付闭环。",
+  "correction_policy":"用 flow_correct 指定最早受影响环节并记录原因，再逐步重签。", "completion_criteria":"五个环节验收通过，登记并交付。", "report":{"to":"需求方","content":"交付位置、验证结果、已知限制","format":"Markdown"},
+  "steps":[
+    {"id":"confirm","agent":"PE","name":"确认需求","provider":"","model":"","deliverable":"confirm.md","acceptance":["需求方确认范围和验收标准"]},
+    {"id":"implement","agent":"CA","name":"实现与自审","provider":"","model":"","dispatch_hint":"按流程模型设置派发独立实现子代理；未指定则使用主会话默认模型。","deliverable":"实现、自审记录、测试结果","acceptance":["实现符合确认范围","已执行验证并记录结果"]},
+    {"id":"user_trial","agent":"PE","name":"用户试用","provider":"","model":"","deliverable":"user-notes.md","acceptance":["已记录需求方实际试用反馈"]},
+    {"id":"review","agent":"DC","name":"独立审查","provider":"","model":"","dispatch_hint":"按流程模型设置派发独立审查子代理；未指定则使用主会话默认模型。","deliverable":"独立复核报告","acceptance":["审查证据及问题处置已记录"]},
+    {"id":"deliver","agent":"PE","name":"交付登记","provider":"","model":"","is_final":true,"deliverable":"交付清单与项目登记","acceptance":["更新 Flow Engine 专有项目登记表（<dataDir>/projects.md）","交付位置及后续开发路径已告知需求方"]}
+  ]
+}

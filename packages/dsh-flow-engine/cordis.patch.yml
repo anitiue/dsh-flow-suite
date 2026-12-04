@@ -1,0 +1,5 @@
+# 把 flow-engine 插件挂进 profile；config 留空，使用默认数据目录。
+- insert:
+    - id: flow-engine
+      name: dsh-flow-engine
+      config: {}

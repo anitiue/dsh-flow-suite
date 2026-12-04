@@ -1,0 +1,4 @@
+- insert:
+    - id: flow-board
+      name: dsh-flow-board
+      config: {}
